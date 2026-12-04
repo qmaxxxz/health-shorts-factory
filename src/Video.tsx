@@ -6,14 +6,17 @@ export const Video: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // 1. Background berubah warna perlahan
-  const bgColor = interpolate(frame, [0, 600, 1200], ['#1a1a2e', '#16213e', '#0f3460'], {
-    extrapolateRight: 'clamp',
-  });
+  // 1. Background Logic (BEBAS ERROR - Tanpa interpolate warna)
+  // Kita ganti warna berdasarkan frame secara manual
+  let bgColor = '#1a1a2e';
+  if (frame > 400 && frame <= 800) {
+    bgColor = '#16213e';
+  } else if (frame > 800) {
+    bgColor = '#0f3460';
+  }
 
-  // 2. Animasi Teks Storytelling (KITA PISAHKAN AGAR AMAN)
+  // 2. Animasi Teks Storytelling (Hanya menggunakan angka murni)
   const textSpring = spring({frame: frame - 60, fps, config: {damping: 12}});
-  // Variabel textY ini menghasilkan angka murni (contoh: 50, 25, 0)
   const textY = interpolate(textSpring, [0, 1], [50, 0]); 
   const textOpacity = interpolate(frame, [60, 80], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -40,7 +43,6 @@ export const Video: React.FC = () => {
           width: '85%', 
           textAlign: 'center',
           opacity: textOpacity,
-          // textY sudah berupa ANGKA, jadi aman dimasukkan ke string px
           transform: `translateY(${textY}px)` 
         }}>
            <AnimatedText
