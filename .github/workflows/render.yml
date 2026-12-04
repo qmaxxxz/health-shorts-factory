@@ -20,6 +20,13 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Install Dependencies
+        run: npm ci
+
+      # TAMBAHKAN BARIS INI UNTUK MEMASTIKAN FILE PUBLIC TERBACA
+      - name: Verify Assets Exists
+        run: ls -la public/audio/ && ls -la public/assets/
+
       - name: Render Video
         run: npx remotion render HealthShorts out/video.mp4
 
