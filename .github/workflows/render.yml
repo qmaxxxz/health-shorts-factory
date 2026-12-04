@@ -28,6 +28,8 @@ jobs:
         run: ls -la public/audio/ && ls -la public/assets/
 
       - name: Render Video
+        env:
+        NODE_OPTIONS: "--dns-result-order=ipv4first"
         run: npx remotion render HealthShorts out/video.mp4
 
       - name: Upload Artifact
